@@ -4,9 +4,13 @@ import shutil
 # This script organizes files in a specified folder into subfolders based on their file types.
 
 # Specify the folder you want to organize
-folder = "test_folder"
+folder = input("Enter the path of the folder you want to organize: ")
 
 # Check if the specified folder exists
+if not os.path.exists(folder):
+    print("The specified folder does not exist.")
+    exit()
+# Get a list of all files in the specified folder
 files = os.listdir(folder)
 
 # Loop through each file in the folder and move them to their respective subfolders based on file type
